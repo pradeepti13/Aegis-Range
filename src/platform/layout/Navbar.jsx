@@ -1,6 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShieldIcon, UserIcon, TrophyIcon, LogOutIcon, TerminalIcon } from '../components/Icons';
+import { 
+  ShieldIcon, 
+  UserIcon, 
+  TrophyIcon, 
+  LogOutIcon, 
+  TerminalIcon,
+  MapIcon,
+  TargetIcon,
+  LayersIcon
+} from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
 
 export const Navbar = () => {
@@ -8,14 +17,14 @@ export const Navbar = () => {
   const location = useLocation();
 
   const isActive = (path) => {
-    if (path === '/' && (location.pathname === '/' || location.pathname === '/dashboard')) return true;
+    if (path === '/dashboard' && (location.pathname === '/' || location.pathname === '/dashboard')) return true;
     return location.pathname === path;
   };
 
   return (
     <header style={{
       borderBottom: '1px solid var(--border-subtle)',
-      backgroundColor: 'rgba(8, 12, 20, 0.85)',
+      backgroundColor: 'rgba(5, 8, 17, 0.92)',
       backdropFilter: 'blur(16px)',
       position: 'sticky',
       top: 0,
@@ -24,11 +33,11 @@ export const Navbar = () => {
     }}>
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Brand Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
+        <Link to="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
           <div style={{
             width: '36px',
             height: '36px',
-            borderRadius: '8px',
+            borderRadius: '4px',
             background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(2, 132, 199, 0.25) 100%)',
             border: '1px solid var(--cyan-primary)',
             display: 'flex',
@@ -52,20 +61,20 @@ export const Navbar = () => {
             }}>
               AEGIS <span style={{ color: 'var(--cyan-primary)' }}>RANGE</span>
             </div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              Adaptive Cyber Training
+            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Cyber RPG & Tactical Range
             </div>
           </div>
         </Link>
 
-        {/* Navigation Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {/* Navigation Links (Section 23) */}
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <Link
             to="/dashboard"
             className="btn"
             style={{
-              padding: '8px 14px',
-              fontSize: '0.8rem',
+              padding: '8px 12px',
+              fontSize: '0.78rem',
               color: isActive('/dashboard') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
               borderBottom: isActive('/dashboard') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
               borderRadius: '0',
@@ -75,38 +84,54 @@ export const Navbar = () => {
             Dashboard
           </Link>
           <Link
-            to="/solo"
+            to="/learning"
             className="btn"
             style={{
-              padding: '8px 14px',
-              fontSize: '0.8rem',
-              color: isActive('/solo') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/solo') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
+              padding: '8px 12px',
+              fontSize: '0.78rem',
+              color: isActive('/learning') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
+              borderBottom: isActive('/learning') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
               borderRadius: '0',
               background: 'transparent'
             }}
           >
-            Solo Mode
+            <MapIcon size={14} />
+            Learning Path
           </Link>
           <Link
-            to="/challenge"
+            to="/range"
             className="btn"
             style={{
-              padding: '8px 14px',
-              fontSize: '0.8rem',
-              color: isActive('/challenge') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/challenge') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
+              padding: '8px 12px',
+              fontSize: '0.78rem',
+              color: isActive('/range') || isActive('/solo') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
+              borderBottom: isActive('/range') || isActive('/solo') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
               borderRadius: '0',
               background: 'transparent'
             }}
           >
-            <TerminalIcon size={14} />
-            Challenge Point
+            <TargetIcon size={14} />
+            Cyber Range
+          </Link>
+          <Link
+            to="/team-ops"
+            className="btn"
+            style={{
+              padding: '8px 12px',
+              fontSize: '0.78rem',
+              color: isActive('/team-ops') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
+              borderBottom: isActive('/team-ops') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
+              borderRadius: '0',
+              background: 'transparent'
+            }}
+          >
+            <LayersIcon size={14} />
+            Team Ops
           </Link>
         </nav>
 
         {/* User / Learner Session Area */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           {isAuthenticated ? (
             <>
               {/* Score / XP Pill */}
@@ -115,7 +140,7 @@ export const Navbar = () => {
                 alignItems: 'center',
                 gap: '6px',
                 padding: '4px 10px',
-                borderRadius: 'var(--radius-full)',
+                borderRadius: '4px',
                 backgroundColor: 'rgba(0, 240, 255, 0.08)',
                 border: '1px solid rgba(0, 240, 255, 0.25)',
                 fontFamily: 'var(--font-mono)',
@@ -123,7 +148,7 @@ export const Navbar = () => {
                 color: 'var(--cyan-primary)'
               }}>
                 <TrophyIcon size={14} color="var(--cyan-primary)" />
-                <span>{user.score} XP</span>
+                <span>{user.score} / 300 XP</span>
               </div>
 
               {/* Callsign Badge */}
@@ -132,7 +157,7 @@ export const Navbar = () => {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '4px 10px',
-                borderRadius: 'var(--radius-sm)',
+                borderRadius: '4px',
                 backgroundColor: 'rgba(255, 255, 255, 0.03)',
                 border: '1px solid var(--border-subtle)'
               }}>
@@ -145,7 +170,7 @@ export const Navbar = () => {
               {/* Logout Button */}
               <button
                 onClick={logout}
-                title="Disconnect / Logout"
+                title="Disconnect Session"
                 className="btn btn-secondary"
                 style={{ padding: '6px 10px' }}
               >

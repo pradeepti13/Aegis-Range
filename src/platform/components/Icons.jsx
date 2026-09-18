@@ -1,5 +1,41 @@
 import React from 'react';
 
+// Original Pixel-Art Aegis Guide Entity Avatar (References A & B)
+export const AegisGuideSprite = ({ size = 48, className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className} style={{ imageRendering: 'pixelated' }}>
+    {/* Background Halo / Nebula Particles */}
+    <rect x="14" y="2" width="4" height="2" fill="#38bdf8" opacity="0.6" />
+    <rect x="6" y="8" width="2" height="2" fill="#a855f7" opacity="0.7" />
+    <rect x="24" y="8" width="2" height="2" fill="#ec4899" opacity="0.7" />
+    <rect x="4" y="16" width="2" height="2" fill="#00f0ff" opacity="0.8" />
+    <rect x="26" y="16" width="2" height="2" fill="#00f0ff" opacity="0.8" />
+
+    {/* Hood / Helm Outline */}
+    <rect x="12" y="4" width="8" height="2" fill="#38bdf8" />
+    <rect x="10" y="6" width="12" height="2" fill="#0284c7" />
+    <rect x="8" y="8" width="16" height="4" fill="#0f172a" />
+    <rect x="8" y="12" width="4" height="6" fill="#0f172a" />
+    <rect x="20" y="12" width="4" height="6" fill="#0f172a" />
+
+    {/* Visor / Eye Glow (Cyan & Emerald Glitch) */}
+    <rect x="12" y="12" width="8" height="2" fill="#00f0ff" />
+    <rect x="14" y="13" width="2" height="1" fill="#ffffff" />
+    <rect x="18" y="13" width="2" height="1" fill="#ffffff" />
+    <rect x="12" y="14" width="8" height="1" fill="#0ea5e9" />
+
+    {/* Cloak & Shoulders */}
+    <rect x="8" y="18" width="16" height="2" fill="#1e293b" />
+    <rect x="6" y="20" width="20" height="3" fill="#0f172a" />
+    <rect x="6" y="23" width="4" height="6" fill="#1e293b" />
+    <rect x="22" y="23" width="4" height="6" fill="#1e293b" />
+    <rect x="10" y="23" width="12" height="7" fill="#090d16" />
+
+    {/* Core Energy Crystal / Tactical Sigil */}
+    <rect x="15" y="22" width="2" height="3" fill="#00f0ff" />
+    <rect x="14" y="23" width="4" height="1" fill="#38bdf8" />
+  </svg>
+);
+
 export const ShieldIcon = ({ size = 20, color = 'currentColor', className = '' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -99,5 +135,26 @@ export const LayersIcon = ({ size = 20, color = 'currentColor', className = '' }
     <polygon points="12 2 2 7 12 12 22 7 12 2" />
     <polyline points="2 17 12 22 22 17" />
     <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
+export const MapIcon = ({ size = 20, color = 'currentColor', className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+    <line x1="8" y1="2" x2="8" y2="18" />
+    <line x1="16" y1="6" x2="16" y2="22" />
+  </svg>
+);
+
+export const CompassIcon = ({ size = 20, color = 'currentColor', className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" opacity="0.3" />
+  </svg>
+);
+
+export const SparklesIcon = ({ size = 20, color = 'currentColor', className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
   </svg>
 );

@@ -8,7 +8,7 @@ import {
   ArrowRightIcon, 
   CheckCircleIcon,
   PlayIcon,
-  AlertTriangleIcon
+  SparklesIcon
 } from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
 
@@ -16,30 +16,43 @@ export const SoloMode = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const isCompleted = user.completedChallenges.includes('SQL-001');
+  const isCompleted = (id) => user.completedChallenges.includes(id);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '960px', margin: '0 auto' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '1040px', margin: '0 auto' }}>
+      
       {/* Navigation Breadcrumb */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontFamily: 'var(--font-mono)' }}>
         <Link to="/dashboard" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
           DASHBOARD
         </Link>
         <span style={{ color: 'var(--text-muted)' }}>/</span>
-        <span style={{ color: 'var(--cyan-primary)' }}>SOLO RANGE</span>
+        <Link to="/range" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+          CYBER RANGE
+        </Link>
+        <span style={{ color: 'var(--text-muted)' }}>/</span>
+        <span style={{ color: 'var(--cyan-primary)' }}>SOLO TRAINING SECTOR</span>
       </div>
 
       {/* Header Banner */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+      <div className="crt-frame" style={{
+        padding: '24px 28px',
+        background: 'linear-gradient(180deg, rgba(14, 22, 38, 0.95) 0%, rgba(8, 13, 24, 0.98) 100%)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '16px'
+      }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <h1 style={{ fontSize: '1.75rem', fontFamily: 'var(--font-mono)' }}>
               SOLO TRAINING SECTOR
             </h1>
-            <span className="badge badge-cyan">Review 1 Mission</span>
+            <span className="badge badge-emerald">3 Playable Missions</span>
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '6px' }}>
-            Single-operator tactical arena. Complete the challenge to validate offensive security fundamentals.
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '4px' }}>
+            Single-operator tactical arena. Master web exploits and network service reconnaissance.
           </p>
         </div>
 
@@ -48,110 +61,190 @@ export const SoloMode = () => {
         </Link>
       </div>
 
-      {/* Challenge Mission Briefing Card */}
-      <div className="card card-glowing" style={{ padding: '32px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
+      {/* Playable Missions Grid */}
+      <div className="grid grid-cols-3" style={{ gap: '20px' }}>
+        
+        {/* Mission 01: Break the Gate */}
+        <div className="crt-frame" style={{
+          padding: '24px',
+          border: isCompleted('SQL-001') ? '1px solid var(--emerald-accent)' : '1px solid var(--cyan-primary)',
+          boxShadow: 'var(--cyan-glow)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between'
+        }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-              <span className="badge badge-purple">Web Security</span>
-              <span className="badge badge-emerald">Difficulty: Beginner</span>
-              <span className="badge badge-cyan">ID: SQL-001</span>
-              {isCompleted && (
-                <span className="badge badge-emerald">
-                  <CheckCircleIcon size={12} /> Solved
-                </span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <span className="badge badge-cyan">MISSION 01</span>
+              {isCompleted('SQL-001') ? (
+                <span className="badge badge-emerald"><CheckCircleIcon size={12} /> SOLVED</span>
+              ) : (
+                <span className="badge badge-emerald">AVAILABLE</span>
               )}
             </div>
-            <h2 style={{ fontSize: '1.5rem', color: 'var(--text-primary)' }}>
-              SQL Injection — Login Bypass
+
+            <h2 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '4px' }}>
+              Break the Gate
             </h2>
-          </div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--purple-cosmic)', fontFamily: 'var(--font-mono)', marginBottom: '10px' }}>
+              SQL Injection — Login Bypass
+            </div>
 
-          <div style={{
-            background: 'rgba(0, 240, 255, 0.06)',
-            border: '1px solid rgba(0, 240, 255, 0.25)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '12px 20px',
-            textAlign: 'center'
-          }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', fontFamily: 'var(--font-mono)' }}>
-              CHALLENGE REWARD
-            </span>
-            <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--cyan-primary)', fontFamily: 'var(--font-mono)' }}>
-              100 XP
-            </span>
-          </div>
-        </div>
-
-        {/* Mission Briefing Details */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', borderTop: '1px solid var(--border-subtle)', paddingTop: '20px' }}>
-          <div>
-            <h4 style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', color: 'var(--cyan-primary)', textTransform: 'uppercase', marginBottom: '6px' }}>
-              Mission Objective
-            </h4>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: '1.6' }}>
-              A legacy administrative login portal constructs raw SQL query strings by concatenating untrusted user input directly into authentication statements. 
-              Exploit this vulnerability by crafting a classic boolean-based SQL injection payload to bypass credential validation, gain administrative access, and extract the secret flag.
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '16px' }}>
+              Craft an SQL injection boolean payload to manipulate backend authentication and retrieve administrative flags.
             </p>
-          </div>
 
-          <div className="grid grid-cols-2">
-            <div style={{ background: 'rgba(10, 15, 26, 0.6)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                TARGET SURFACE
-              </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
-                Simulated Web Login Portal
-              </span>
-            </div>
-            <div style={{ background: 'rgba(10, 15, 26, 0.6)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                FLAG SIGNATURE
-              </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.88rem', color: 'var(--emerald-accent)' }}>
-                AEGIS&#123;...&#125;
-              </span>
+            <div style={{
+              background: 'rgba(0, 240, 255, 0.05)',
+              border: '1px solid rgba(0, 240, 255, 0.2)',
+              borderRadius: '4px',
+              padding: '10px',
+              fontSize: '0.75rem',
+              fontFamily: 'var(--font-mono)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              color: 'var(--cyan-primary)'
+            }}>
+              <span>REWARD:</span>
+              <span style={{ fontWeight: 700 }}>+100 XP</span>
             </div>
           </div>
 
-          {/* Action Launch Bar */}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            marginTop: '12px',
-            paddingTop: '20px',
-            borderTop: '1px solid var(--border-subtle)'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <TerminalIcon size={18} color="var(--cyan-primary)" />
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                Route: <code style={{ color: 'var(--cyan-primary)' }}>/challenge</code>
-              </span>
-            </div>
-
+          <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <button
+              onClick={() => navigate('/missions/sql-001')}
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+            >
+              <PlayIcon size={14} />
+              {isCompleted('SQL-001') ? 'Replay Mission ↺' : 'Launch Mission →'}
+            </button>
             <button
               onClick={() => navigate('/challenge')}
-              className="btn btn-primary"
-              style={{ padding: '14px 28px', fontSize: '0.95rem' }}
+              className="btn btn-secondary"
+              style={{ width: '100%', fontSize: '0.75rem' }}
             >
-              <PlayIcon size={16} />
-              {isCompleted ? 'Replay Challenge' : 'Start Challenge (Launch /challenge)'}
+              Direct /challenge Route ↵
             </button>
           </div>
         </div>
+
+        {/* Mission 02: Echo Chamber */}
+        <div className="crt-frame" style={{
+          padding: '24px',
+          border: isCompleted('XSS-001') ? '1px solid var(--emerald-accent)' : '1px solid var(--border-subtle)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between'
+        }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <span className="badge badge-purple">MISSION 02</span>
+              {isCompleted('XSS-001') ? (
+                <span className="badge badge-emerald"><CheckCircleIcon size={12} /> SOLVED</span>
+              ) : (
+                <span className="badge badge-emerald">AVAILABLE</span>
+              )}
+            </div>
+
+            <h2 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '4px' }}>
+              Echo Chamber
+            </h2>
+            <div style={{ fontSize: '0.78rem', color: 'var(--purple-cosmic)', fontFamily: 'var(--font-mono)', marginBottom: '10px' }}>
+              Cross-Site Scripting (XSS)
+            </div>
+
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '16px' }}>
+              Submit simulated unescaped HTML into an active feed to observe browser DOM script execution and session leakage.
+            </p>
+
+            <div style={{
+              background: 'rgba(168, 85, 247, 0.05)',
+              border: '1px solid rgba(168, 85, 247, 0.2)',
+              borderRadius: '4px',
+              padding: '10px',
+              fontSize: '0.75rem',
+              fontFamily: 'var(--font-mono)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              color: 'var(--purple-cosmic)'
+            }}>
+              <span>REWARD:</span>
+              <span style={{ fontWeight: 700 }}>+100 XP</span>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '20px' }}>
+            <button
+              onClick={() => navigate('/missions/xss-001')}
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+            >
+              <PlayIcon size={14} />
+              {isCompleted('XSS-001') ? 'Replay Mission ↺' : 'Launch Mission →'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mission 03: Ghost in the Network */}
+        <div className="crt-frame" style={{
+          padding: '24px',
+          border: isCompleted('RECON-001') ? '1px solid var(--emerald-accent)' : '1px solid var(--border-subtle)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between'
+        }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <span className="badge badge-purple">MISSION 03</span>
+              {isCompleted('RECON-001') ? (
+                <span className="badge badge-emerald"><CheckCircleIcon size={12} /> SOLVED</span>
+              ) : (
+                <span className="badge badge-emerald">AVAILABLE</span>
+              )}
+            </div>
+
+            <h2 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '4px' }}>
+              Ghost in the Network
+            </h2>
+            <div style={{ fontSize: '0.78rem', color: 'var(--cyan-primary)', fontFamily: 'var(--font-mono)', marginBottom: '10px' }}>
+              Reconnaissance & Enumeration
+            </div>
+
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '16px' }}>
+              Scan host training.aegis to enumerate open network ports and analyze the public web attack surface.
+            </p>
+
+            <div style={{
+              background: 'rgba(0, 240, 255, 0.05)',
+              border: '1px solid rgba(0, 240, 255, 0.2)',
+              borderRadius: '4px',
+              padding: '10px',
+              fontSize: '0.75rem',
+              fontFamily: 'var(--font-mono)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              color: 'var(--cyan-primary)'
+            }}>
+              <span>REWARD:</span>
+              <span style={{ fontWeight: 700 }}>+100 XP</span>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '20px' }}>
+            <button
+              onClick={() => navigate('/missions/recon-001')}
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+            >
+              <PlayIcon size={14} />
+              {isCompleted('RECON-001') ? 'Replay Mission ↺' : 'Launch Mission →'}
+            </button>
+          </div>
+        </div>
+
       </div>
 
-      {/* Integration Contract Notice */}
-      <div className="terminal-box" style={{ fontSize: '0.76rem' }}>
-        <div style={{ color: 'var(--cyan-primary)', fontWeight: 600, marginBottom: '4px' }}>
-          [PLATFORM INTEGRATION BOUNDARY]
-        </div>
-        Clicking &quot;Start Challenge&quot; routes the operator to <span style={{ color: 'var(--cyan-primary)' }}>/challenge</span>.
-        In the integrated build, this renders Person B&apos;s Challenge component (<code style={{ color: 'var(--text-primary)' }}>src/features/challenge/</code>).
-      </div>
     </div>
   );
 };
