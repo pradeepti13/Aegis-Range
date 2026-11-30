@@ -2,13 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   ShieldIcon, 
-  UserIcon, 
   TrophyIcon, 
-  LogOutIcon, 
-  TerminalIcon,
-  MapIcon,
-  TargetIcon,
-  LayersIcon
+  LogOutIcon,
 } from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
 
@@ -21,166 +16,199 @@ export const Navbar = () => {
     return location.pathname === path;
   };
 
+  // Hide navbar entirely on login page (it has its own full-screen UI)
+  if (location.pathname === '/login' || location.pathname === '/onboarding') {
+    return null;
+  }
+
+  const navLinks = [
+    { to: '/dashboard', label: 'TERMINAL' },
+    { to: '/learning', label: 'CAMPAIGN' },
+    { to: '/range', label: 'RANGE' },
+    { to: '/team-ops', label: 'TEAM OPS' },
+  ];
+
   return (
     <header style={{
-      borderBottom: '1px solid var(--border-subtle)',
-      backgroundColor: 'rgba(5, 8, 17, 0.92)',
-      backdropFilter: 'blur(16px)',
+      borderBottom: '2px solid rgba(0, 240, 255, 0.2)',
+      backgroundColor: 'rgba(5, 8, 17, 0.97)',
+      backdropFilter: 'blur(12px)',
       position: 'sticky',
       top: 0,
       zIndex: 100,
-      padding: '12px 0'
+      padding: '0',
     }}>
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* Top pixel bar — system status line */}
+      <div style={{
+        background: 'rgba(0, 240, 255, 0.04)',
+        borderBottom: '1px solid rgba(0,240,255,0.1)',
+        padding: '3px 0',
+        display: 'flex',
+        justifyContent: 'center',
+        gap: '32px',
+      }}>
+        {[
+          'AEGIS RANGE OS v0.3.0',
+          'SECURE ENCLAVE: ACTIVE',
+          'SESSION: LOCAL',
+        ].map((txt, i) => (
+          <span key={i} style={{
+            fontFamily: 'var(--font-term)',
+            fontSize: '0.75rem',
+            color: 'var(--text-muted)',
+            letterSpacing: '0.06em',
+          }}>
+            {txt}
+          </span>
+        ))}
+      </div>
+
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0' }}>
         {/* Brand Logo */}
         <Link to="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
           <div style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '4px',
-            background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(2, 132, 199, 0.25) 100%)',
-            border: '1px solid var(--cyan-primary)',
+            width: '34px',
+            height: '34px',
+            background: 'rgba(0, 240, 255, 0.08)',
+            border: '2px solid var(--cyan-primary)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: 'var(--cyan-glow)'
+            boxShadow: '0 0 8px rgba(0,240,255,0.3)',
+            imageRendering: 'pixelated',
           }}>
-            <ShieldIcon size={20} color="var(--cyan-primary)" />
+            <ShieldIcon size={18} color="var(--cyan-primary)" />
           </div>
           <div>
             <div style={{
-              fontFamily: 'var(--font-mono)',
-              fontWeight: 800,
-              fontSize: '1.05rem',
-              letterSpacing: '0.1em',
+              fontFamily: 'var(--font-pixel)',
+              fontSize: '0.7rem',
               color: 'var(--text-primary)',
-              textTransform: 'uppercase',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
+              letterSpacing: '0.08em',
+              lineHeight: 1.2,
             }}>
               AEGIS <span style={{ color: 'var(--cyan-primary)' }}>RANGE</span>
             </div>
-            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              Cyber RPG & Tactical Range
+            <div style={{
+              fontFamily: 'var(--font-term)',
+              fontSize: '0.7rem',
+              color: 'var(--text-muted)',
+              letterSpacing: '0.06em',
+            }}>
+              CYBER RPG TACTICAL RANGE
             </div>
           </div>
         </Link>
 
-        {/* Navigation Links (Section 23) */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <Link
-            to="/dashboard"
-            className="btn"
-            style={{
-              padding: '8px 12px',
-              fontSize: '0.78rem',
-              color: isActive('/dashboard') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/dashboard') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
-              borderRadius: '0',
-              background: 'transparent'
-            }}
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/learning"
-            className="btn"
-            style={{
-              padding: '8px 12px',
-              fontSize: '0.78rem',
-              color: isActive('/learning') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/learning') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
-              borderRadius: '0',
-              background: 'transparent'
-            }}
-          >
-            <MapIcon size={14} />
-            Learning Path
-          </Link>
-          <Link
-            to="/range"
-            className="btn"
-            style={{
-              padding: '8px 12px',
-              fontSize: '0.78rem',
-              color: isActive('/range') || isActive('/solo') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/range') || isActive('/solo') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
-              borderRadius: '0',
-              background: 'transparent'
-            }}
-          >
-            <TargetIcon size={14} />
-            Cyber Range
-          </Link>
-          <Link
-            to="/team-ops"
-            className="btn"
-            style={{
-              padding: '8px 12px',
-              fontSize: '0.78rem',
-              color: isActive('/team-ops') ? 'var(--cyan-primary)' : 'var(--text-secondary)',
-              borderBottom: isActive('/team-ops') ? '2px solid var(--cyan-primary)' : '2px solid transparent',
-              borderRadius: '0',
-              background: 'transparent'
-            }}
-          >
-            <LayersIcon size={14} />
-            Team Ops
-          </Link>
+        {/* Navigation */}
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+          {navLinks.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              style={{
+                padding: '8px 14px',
+                fontFamily: 'var(--font-pixel-sm)',
+                fontSize: '0.6rem',
+                color: isActive(to) ? 'var(--cyan-primary)' : 'var(--text-muted)',
+                textDecoration: 'none',
+                letterSpacing: '0.06em',
+                borderBottom: isActive(to) ? '2px solid var(--cyan-primary)' : '2px solid transparent',
+                background: isActive(to) ? 'rgba(0,240,255,0.04)' : 'transparent',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                transition: 'color 0.1s, border-color 0.1s',
+              }}
+            >
+              {isActive(to) && (
+                <span style={{ color: 'var(--cyan-primary)', fontSize: '0.55rem', animation: 'pixelBlink 1s steps(1) infinite' }}>▶</span>
+              )}
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* User / Learner Session Area */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        {/* User area */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           {isAuthenticated ? (
             <>
-              {/* Score / XP Pill */}
+              {/* XP pill */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                padding: '4px 10px',
-                borderRadius: '4px',
-                backgroundColor: 'rgba(0, 240, 255, 0.08)',
-                border: '1px solid rgba(0, 240, 255, 0.25)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.78rem',
-                color: 'var(--cyan-primary)'
+                padding: '5px 10px',
+                background: 'rgba(0, 240, 255, 0.06)',
+                border: '2px solid rgba(0,240,255,0.25)',
+                fontFamily: 'var(--font-pixel-sm)',
+                fontSize: '0.55rem',
+                color: 'var(--cyan-primary)',
+                letterSpacing: '0.04em',
               }}>
-                <TrophyIcon size={14} color="var(--cyan-primary)" />
+                <TrophyIcon size={12} color="var(--cyan-primary)" />
                 <span>{user.score} / 300 XP</span>
               </div>
 
-              {/* Callsign Badge */}
+              {/* Callsign */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '4px 10px',
-                borderRadius: '4px',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid var(--border-subtle)'
+                gap: '7px',
+                padding: '5px 10px',
+                background: 'rgba(255,255,255,0.02)',
+                border: '2px solid rgba(255,255,255,0.08)',
               }}>
-                <div className="pulse-dot" />
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+                <span style={{
+                  width: '7px',
+                  height: '7px',
+                  background: '#00ff88',
+                  display: 'inline-block',
+                  boxShadow: '0 0 6px #00ff88',
+                  imageRendering: 'pixelated',
+                }} />
+                <span style={{
+                  fontFamily: 'var(--font-pixel-sm)',
+                  fontSize: '0.6rem',
+                  color: 'var(--text-primary)',
+                  letterSpacing: '0.04em',
+                }}>
                   {user.callsign}
                 </span>
               </div>
 
-              {/* Logout Button */}
+              {/* Logout */}
               <button
                 onClick={logout}
                 title="Disconnect Session"
-                className="btn btn-secondary"
-                style={{ padding: '6px 10px' }}
+                style={{
+                  padding: '7px 10px',
+                  background: 'rgba(255,255,255,0.02)',
+                  border: '2px solid rgba(255,255,255,0.1)',
+                  cursor: 'pointer',
+                  color: 'var(--text-muted)',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
               >
                 <LogOutIcon size={14} />
               </button>
             </>
           ) : (
-            <Link to="/login" className="btn btn-primary" style={{ padding: '6px 16px', fontSize: '0.8rem' }}>
-              <UserIcon size={14} />
-              Operator Login
+            <Link
+              to="/login"
+              style={{
+                padding: '8px 16px',
+                fontFamily: 'var(--font-pixel-sm)',
+                fontSize: '0.6rem',
+                color: 'var(--bg-deep)',
+                background: 'var(--cyan-primary)',
+                textDecoration: 'none',
+                letterSpacing: '0.06em',
+                border: '2px solid var(--cyan-primary)',
+              }}
+            >
+              {'>'} LOGIN
             </Link>
           )}
         </div>

@@ -5,8 +5,7 @@ import {
   LayersIcon, 
   LockIcon, 
   PlayIcon, 
-  TerminalIcon, 
-  ShieldIcon,
+  TerminalIcon,
   CheckCircleIcon
 } from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
@@ -16,90 +15,68 @@ export const CyberRange = () => {
   const navigate = useNavigate();
 
   return (
-    <div style={{ maxWidth: '1040px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div style={{ maxWidth: '1040px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '28px' }}>
       
       {/* Header */}
-      <div className="crt-frame" style={{
-        padding: '28px 32px',
-        background: 'linear-gradient(180deg, rgba(14, 22, 38, 0.95) 0%, rgba(8, 13, 24, 0.98) 100%)',
+      <div style={{
+        padding: '20px 24px',
+        borderBottom: '2px solid rgba(0,240,255,0.15)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
-        gap: '16px'
+        gap: '12px'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span className="badge badge-cyan">RANGE ENVIRONMENTS</span>
-            <span className="badge badge-emerald">SOLO READY</span>
+          <div style={{ fontFamily: 'var(--font-pixel-sm)', fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.08em', marginBottom: '6px' }}>
+            // RANGE ENVIRONMENTS
           </div>
-          <h1 style={{ fontSize: '1.85rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', marginTop: '6px' }}>
+          <h1 style={{ fontSize: '1.5rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
             CYBER RANGE SECTOR
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '2px' }}>
-            Live execution environments for offensive security, penetration testing, and tactical defense.
-          </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <button
-            type="button"
-            onClick={() => navigate('/learning')}
-            className="btn btn-primary"
-          >
-            Open Learning Path →
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/learning')}
+          className="btn btn-primary"
+        >
+          Learning Path →
+        </button>
       </div>
 
       {/* Range Modes Grid */}
-      <div className="grid grid-cols-3" style={{ gap: '20px' }}>
+      <div className="grid grid-cols-3" style={{ gap: '18px' }}>
         
         {/* MODE 01: SOLO RANGE (AVAILABLE) */}
         <div className="crt-frame" style={{
-          padding: '24px',
-          border: '1px solid var(--cyan-primary)',
-          boxShadow: 'var(--cyan-glow)',
+          padding: '22px',
+          border: '1px solid rgba(0,240,255,0.35)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'linear-gradient(180deg, rgba(14, 22, 38, 0.9) 0%, rgba(8, 13, 24, 0.95) 100%)'
         }}>
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <span className="badge badge-emerald">AVAILABLE NOW</span>
-              <TargetIcon size={22} color="var(--cyan-primary)" />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <span className="badge badge-emerald">AVAILABLE</span>
+              <TargetIcon size={20} color="var(--cyan-primary)" />
             </div>
 
-            <h3 style={{ fontSize: '1.3rem', color: 'var(--text-primary)', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '8px' }}>
               Solo Training Range
             </h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '16px' }}>
-              Single-player tactical sandbox with guided tutorials, theory explainers, and real-time execution feedback.
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '14px' }}>
+              Single-player sandbox with guided tutorials and real-time execution feedback.
             </p>
 
-            <div style={{
-              background: 'rgba(0, 240, 255, 0.05)',
-              border: '1px solid rgba(0, 240, 255, 0.2)',
-              borderRadius: '4px',
-              padding: '12px',
-              fontSize: '0.78rem',
-              fontFamily: 'var(--font-mono)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--cyan-primary)' }}>
-                <span>PLAYABLE MISSIONS:</span>
-                <span>3 / 3 ACTIVE</span>
-              </div>
-              <div style={{ color: 'var(--text-secondary)' }}>• 01: Break the Gate (SQLi)</div>
-              <div style={{ color: 'var(--text-secondary)' }}>• 02: Echo Chamber (XSS)</div>
-              <div style={{ color: 'var(--text-secondary)' }}>• 03: Ghost in the Network (Recon)</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <div>• Break the Gate (SQLi)</div>
+              <div>• Echo Chamber (XSS)</div>
+              <div>• Ghost in the Network (Recon)</div>
             </div>
           </div>
 
-          <div style={{ marginTop: '24px' }}>
+          <div style={{ marginTop: '20px' }}>
             <button
               type="button"
               onClick={() => navigate('/solo')}
@@ -111,91 +88,63 @@ export const CyberRange = () => {
           </div>
         </div>
 
-        {/* MODE 02: TEAM RANGE (LOCKED - PHASE 8) */}
+        {/* MODE 02: TEAM RANGE (LOCKED) */}
         <div className="crt-frame" style={{
-          padding: '24px',
-          opacity: 0.7,
+          padding: '22px',
+          opacity: 0.65,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'rgba(10, 15, 26, 0.85)'
         }}>
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <span className="badge badge-muted"><LockIcon size={10} /> LOCKED // PHASE 8</span>
-              <LayersIcon size={22} color="var(--text-muted)" />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <span className="badge badge-muted"><LockIcon size={10} /> PHASE 8</span>
+              <LayersIcon size={20} color="var(--text-muted)" />
             </div>
 
-            <h3 style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
               Team Operations Range
             </h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '16px' }}>
-              Multiplayer collaborative range. Red Team offensive operations, Blue Team telemetry detection, Purple Team collaborative review, and White Team rules control.
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
+              Multiplayer Red vs Blue collaborative range with White Team oversight.
             </p>
-
-            <div style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: '4px',
-              padding: '12px',
-              fontSize: '0.78rem',
-              fontFamily: 'var(--font-mono)',
-              color: 'var(--text-dim)'
-            }}>
-              STATUS: ARCHITECTURAL ROADMAP
-              <div style={{ marginTop: '4px' }}>Docker Swarm / Kubernetes Isolated Range</div>
-            </div>
           </div>
 
-          <div style={{ marginTop: '24px' }}>
+          <div style={{ marginTop: '20px' }}>
             <button
               type="button"
               onClick={() => navigate('/team-ops')}
               className="btn btn-secondary"
               style={{ width: '100%' }}
             >
-              View Team Ops Briefing
+              View Briefing
             </button>
           </div>
         </div>
 
-        {/* MODE 03: CUSTOM SCENARIOS (LOCKED - FUTURE) */}
+        {/* MODE 03: CUSTOM SCENARIOS (FUTURE) */}
         <div className="crt-frame" style={{
-          padding: '24px',
-          opacity: 0.65,
+          padding: '22px',
+          opacity: 0.55,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'rgba(10, 15, 26, 0.85)'
         }}>
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <span className="badge badge-muted"><LockIcon size={10} /> LOCKED // FUTURE</span>
-              <TerminalIcon size={22} color="var(--text-muted)" />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <span className="badge badge-muted"><LockIcon size={10} /> FUTURE</span>
+              <TerminalIcon size={20} color="var(--text-muted)" />
             </div>
 
-            <h3 style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
               Custom Scenarios & CTF
             </h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '16px' }}>
-              User-authored vulnerable application blueprints, custom flag generation, CTFd scenario imports, and community challenges.
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
+              User-authored vulnerable apps, custom flags, CTFd imports, and community challenges.
             </p>
-
-            <div style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: '4px',
-              padding: '12px',
-              fontSize: '0.78rem',
-              fontFamily: 'var(--font-mono)',
-              color: 'var(--text-dim)'
-            }}>
-              STATUS: FUTURE PHASE
-              <div style={{ marginTop: '4px' }}>Community Blueprint Engine</div>
-            </div>
           </div>
 
-          <div style={{ marginTop: '24px' }}>
+          <div style={{ marginTop: '20px' }}>
             <button
               disabled
               className="btn btn-secondary"
@@ -211,3 +160,4 @@ export const CyberRange = () => {
     </div>
   );
 };
+
